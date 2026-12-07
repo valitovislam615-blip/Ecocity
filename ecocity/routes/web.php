@@ -1,0 +1,34 @@
+<?php
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\{HomeController,AuthController,VolunteerController,EventController,TeamController,AdminController};
+Route::get('/',[HomeController::class,'home'])->name('home');
+Route::get('/about',[HomeController::class,'about'])->name('about');
+Route::get('/volunteer',[VolunteerController::class,'show'])->name('volunteer');
+Route::post('/volunteer',[VolunteerController::class,'store'])->middleware('throttle:10,60');
+Route::get('/volunteer/thanks',[VolunteerController::class,'thanks']);
+Route::get('/register',[AuthController::class,'registerForm'])->middleware('guest');
+Route::post('/register',[AuthController::class,'register'])->middleware('guest');
+Route::get('/login',[AuthController::class,'loginForm'])->middleware('guest');
+Route::post('/login',[AuthController::class,'login'])->middleware('guest');
+Route::post('/logout',[AuthController::class,'logout'])->middleware('auth');
+Route::get('/events',[EventController::class,'index'])->name('events.index');
+Route::get('/events/new',[EventController::class,'create'])->middleware('auth','admin');
+Route::post('/events',[EventController::class,'store'])->middleware('auth','admin');
+Route::get('/events/{event}/edit',[EventController::class,'edit'])->middleware('auth','admin');
+Route::put('/events/{event}',[EventController::class,'update'])->middleware('auth','admin');
+Route::post('/events/{event}/status',[EventController::class,'status'])->middleware('auth','admin');
+Route::post('/events/{event}/register',[EventController::class,'register'])->middleware('auth');
+Route::get('/events/{event}',[EventController::class,'show'])->name('events.show');
+Route::middleware('auth')->group(function(){
+ Route::get('/teams',[TeamController::class,'index'])->name('teams.index');
+ Route::get('/teams/new',[TeamController::class,'create']);
+ Route::post('/teams',[TeamController::class,'store']);
+ Route::get('/teams/{team}',[TeamController::class,'show'])->name('teams.show');
+ Route::post('/teams/{team}/join',[TeamController::class,'join']);
+ Route::post('/teams/{team}/members',[TeamController::class,'addMember'])->name('teams.members.store');
+ Route::post('/teams/{team}/requests/{join}',[TeamController::class,'decide']);
+ Route::get('/profile',fn()=>view('profile'));
+ Route::get('/users',[AdminController::class,'users'])->middleware('admin');
+ Route::get('/applications',[AdminController::class,'applications'])->middleware('admin');
+ Route::post('/applications/{application}',[AdminController::class,'decide'])->middleware('admin');
+});

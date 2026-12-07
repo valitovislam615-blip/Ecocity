@@ -1,0 +1,3 @@
+@extends('layouts.app')
+@section('title','Регистрация — EcoCity')
+@section('content')<section class="section"><div class="container narrow form-card"><h1>Регистрация</h1><form method="post" action="/register">@csrf<label>Имя<input name="name" value="{{old('name')}}" required></label><label>Email<input type="email" name="email" value="{{old('email')}}" required></label><label>Телефон<input name="phone" placeholder="+77011234567" value="{{old('phone')}}" required></label><label>Пароль<input type="password" name="password" required minlength="8"></label><label>Повторите пароль<input type="password" name="password_confirmation" required></label><button class="btn">Создать аккаунт</button></form></div></section>@endsection

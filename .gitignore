@@ -1,0 +1,13 @@
+/ecocity/vendor/
+/ecocity/node_modules/
+/ecocity/.env
+/ecocity/storage/logs/*
+/ecocity/storage/framework/cache/*
+/ecocity/storage/framework/sessions/*
+/ecocity/storage/framework/views/*
+/ecocity/public/build/
+/ecocity/public/storage
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

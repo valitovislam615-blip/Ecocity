@@ -1,0 +1,3 @@
+@extends('layouts.app')
+@section('title','Пользователи — EcoCity')
+@section('content')<section class="section"><div class="container"><h1>Пользователи</h1><form class="filters"><input name="q" value="{{request('q')}}" placeholder="Имя, email или телефон"><button class="btn">Найти</button></form><div class="table-wrap"><table><thead><tr><th>Имя</th><th>Телефон</th><th>Email</th><th>Статус</th><th>Дата регистрации</th></tr></thead><tbody>@foreach($users as $u)<tr><td>{{$u->name}}</td><td>{{$u->phone}}</td><td>{{$u->email}}</td><td>{{$u->is_blocked?'Заблокирован':'Активен'}}</td><td>{{$u->created_at->format('d.m.Y H:i')}}</td></tr>@endforeach</tbody></table></div>{{$users->links()}}</div></section>@endsection

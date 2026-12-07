@@ -1,0 +1,1 @@
+{"version":2,"defects":{"Tests\\Feature\\PublicPagesTest::test_home_page_is_available":7,"Tests\\Feature\\PublicPagesTest::test_public_pages_are_available":7},"times":{"Tests\\Feature\\PublicPagesTest::test_home_page_is_available":0.062,"Tests\\Feature\\PublicPagesTest::test_public_pages_are_available":0.017}}

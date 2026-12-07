@@ -1,0 +1,8 @@
+@extends('layouts.app')
+@section('title','О компании — EcoCity')
+@section('content')
+<section class="page-hero"><div class="container"><span class="eyebrow">КТО МЫ</span><h1>О компании EcoCity</h1><p>Мы организуем экологические мероприятия, объединяем волонтёров и помогаем городу становиться чище.</p></div></section>
+<section class="section"><div class="container split"><div><h2>Наша миссия</h2><p>EcoCity организует мероприятия по уборке городских территорий, парков, скверов и берегов рек и озёр. Мы привлекаем волонтёров, запускаем экоинициативы и помогаем объединяться в команды.</p><p>Мы сотрудничаем с городскими службами, школами, университетами и бизнесом. Каждое мероприятие заранее согласовывается, участники получают инвентарь, а собранные отходы отправляются на вывоз и сортировку.</p></div><img class="rounded-photo" src="/media/images/about-team.jpg" alt="Волонтёры EcoCity"></div></section>
+<section class="section soft"><div class="container"><h2>Направления деятельности</h2><div class="cards four">@foreach($directions as $direction)<article class="simple-card"><h3>{{$direction->name}}</h3><p>{{$direction->description}}</p><b>{{$direction->events_count}} мероприятий</b><p><a class="text-link" href="/events?direction={{$direction->id}}">Смотреть →</a></p></article>@endforeach</div></div></section>
+<section class="section"><div class="container"><h2>Наш вклад в город</h2><div class="stats"><div><strong>{{$stats['users']}}</strong><span>волонтёров</span></div><div><strong>{{$stats['teams']}}</strong><span>команд</span></div><div><strong>{{$stats['events']}}</strong><span>завершённых мероприятий</span></div><div><strong>{{$stats['volunteers']}}</strong><span>участий</span></div></div></div></section>
+@endsection
